@@ -2763,8 +2763,8 @@ body.theme-light .btn-dock-simular {
 
 .invest-orbit-node.active-orbit-node {
     border-color: var(--accent-color);
-    box-shadow: 0 0 20px var(--accent-color);
-    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), 0 0 6px color-mix(in srgb, var(--accent-color) 26%, transparent);
+    transform: translate(-50%, -50%) scale(1.1);
 }
 
 .orbit-node-inner {
@@ -4681,17 +4681,33 @@ body.theme-light .badge-supabase {
 }
 
 /* Hub de Investimentos: Órbita e Dock com contraste equilibrado nos dois temas */
-body.theme-dark .orbit-node-inner {
-    background: #153025 !important;
+body.theme-dark .invest-orbit-node {
+    background: #122920 !important;
     border-color: rgba(191, 216, 194, 0.24) !important;
     color: #F3FAF4 !important;
 }
 
-body.theme-light .orbit-node-inner {
+body.theme-dark .invest-orbit-node.active-orbit-node {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), 0 0 6px color-mix(in srgb, var(--accent-color) 24%, transparent) !important;
+}
+
+body.theme-light .invest-orbit-node {
     background: #FFFFFF !important;
     border-color: #C5DCCB !important;
     color: #0F291F !important;
-    box-shadow: 0 6px 16px rgba(18, 55, 42, 0.08) !important;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.08) !important;
+}
+
+body.theme-light .invest-orbit-node.active-orbit-node {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.14), 0 0 5px color-mix(in srgb, var(--accent-color) 22%, transparent) !important;
+}
+
+.orbit-node-inner {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 body.theme-light .orbit-node-label {
