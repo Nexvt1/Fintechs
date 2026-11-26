@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
-<body>
+<body class="{{ 'theme-light' if (usuario.tema == 'claro') else 'theme-dark' }}">
 
     <!-- NOTIFICAÇÃO TOAST FLUTUANTE -->
     <div class="notification-container" id="fistuNotification" style="position: fixed; top: 20px; right: 20px; z-index: 3000; transform: translateY(-100px); opacity: 0; transition: all 0.4s ease;">
@@ -33,9 +33,10 @@
       </div>
     </div>
 
-    <!-- HEADER GLOBAL -->
+    <!-- HEADER GLOBAL (INSPIRAÇÃO BLOOM + PALETA SLIDE FISTU) -->
     <header class="fistu-header">
         <div class="header-brand" onclick="mudarAba('conta')" title="Fistu - Início">
+            <img src="{{ url_for('static', filename='logo_fistu.png') }}" alt="Fistu" class="brand-logo-img logo-dark">
             <img src="{{ url_for('static', filename='logo_fistu_white.png') }}" alt="Fistu" class="brand-logo-img logo-white">
         </div>
 
@@ -332,7 +333,7 @@
                     <p>Altere sua foto de perfil, personalize seu nome de exibição e alterne entre o tema claro e escuro.</p>
                 </div>
                 <div class="badge-supabase" id="badgeStatusPersonalizacao">
-                    <i class="fa-solid fa-circle-check"></i> Sincronizado com Supabase
+                    <i class="fa-solid fa-database"></i> Banco de Dados JSON
                 </div>
             </div>
 
@@ -1562,11 +1563,13 @@
             if (tomVerde) estadoPersonalizacao.tomVerde = tomVerde;
 
             const body = document.body;
+            document.documentElement.style.removeProperty('--bg-tone');
+            document.documentElement.style.removeProperty('--bg-header');
+
             if (estadoPersonalizacao.tema === 'claro') {
                 body.classList.remove('theme-dark');
                 body.classList.add('theme-light');
-                document.documentElement.style.setProperty('--bg-tone', '#EBF7EE');
-                document.documentElement.style.setProperty('--bg-header', '#FFFFFF');
+                try { localStorage.setItem('fistu_theme', 'claro'); } catch(e) {}
 
                 const cardClaro = document.getElementById('cardTemaClaro');
                 const cardEscuro = document.getElementById('cardTemaEscuro');
@@ -1580,8 +1583,7 @@
             } else {
                 body.classList.remove('theme-light');
                 body.classList.add('theme-dark');
-                document.documentElement.style.setProperty('--bg-tone', estadoPersonalizacao.tomVerde);
-                document.documentElement.style.setProperty('--bg-header', '#082d20');
+                try { localStorage.setItem('fistu_theme', 'escuro'); } catch(e) {}
 
                 const cardClaro = document.getElementById('cardTemaClaro');
                 const cardEscuro = document.getElementById('cardTemaEscuro');
@@ -1755,10 +1757,10 @@
                 if (feedback) {
                     const el = document.getElementById('msgFeedbackSalvar');
                     if (el) {
-                        el.innerText = '✓ Preferências salvas com sucesso no Supabase!';
+                        el.innerText = '✓ Preferências salvas com sucesso!';
                         setTimeout(() => { el.innerText = ''; }, 3500);
                     }
-                    mostrarNotificacao('Sucesso', 'Configurações sincronizadas no Supabase.');
+                    mostrarNotificacao('Sucesso', 'Configurações salvas no banco de dados JSON.');
                 }
             })
             .catch(err => {

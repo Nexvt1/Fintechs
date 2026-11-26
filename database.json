@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "version": 1,
+    "next_user_id": 2,
+    "updated_at": "2026-11-26T11:15:42"
+  },
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Administrador",
+      "email": "admin@fistu.com",
+      "senha_hash": "scrypt:32768:8:1$GpeniQREZox2weoP$a5c6c7922636634c5681673496d827647baffc6930a33047bb3eb4ba954be8c922e08d2d02c204d0f2bcc086e35d0d2fc72e709c6788c7c8b47f7d02414705d0",
+      "tipo": "admin",
+      "modo_anonimo_padrao": false,
+      "notificar_status": true,
+      "tema": "escuro",
+      "saldo": 0.0,
+      "investimentos": 0.0,
+      "trilha_progresso": null,
+      "trilha_xp": 0,
+      "trilha_streak": 1,
+      "trilha_coins": 0,
+      "trilha_hearts": 5,
+      "trilha_nivel_atual": 0,
+      "trilha_ultima_missao": null,
+      "foto_perfil": "",
+      "tom_verde": "#0b3d2c"
+    }
+  ]
+}

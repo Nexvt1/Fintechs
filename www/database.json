@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "version": 1,
+    "next_user_id": 2,
+    "updated_at": "2026-11-26T11:15:00"
+  },
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Administrador",
+      "email": "admin@fistu.com",
+      "tipo": "admin",
+      "modo_anonimo_padrao": false,
+      "notificar_status": true,
+      "tema": "escuro",
+      "saldo": 0.0,
+      "investimentos": 0.0,
+      "trilha_progresso": null,
+      "trilha_xp": 0,
+      "trilha_streak": 1,
+      "trilha_coins": 0,
+      "trilha_hearts": 5,
+      "trilha_nivel_atual": 0,
+      "trilha_ultima_missao": null,
+      "foto_perfil": "",
+      "tom_verde": "#0b3d2c"
+    }
+  ]
+}

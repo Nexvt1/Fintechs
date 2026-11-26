@@ -38,40 +38,54 @@
             --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
-        /* TEMA CLARO: Fundo Pine Mist (#F3FAF4) com Header Pine Shadow (#12372A) */
+        /* TEMA CLARO: Fundo Pine Mist (#EDF5EF) com Cards Brancos Nítidos e Header Pine Shadow (#12372A) */
         body.theme-light {
-            --bg-tone: #F3FAF4;             /* Pine Mist (Fundo claro) */
-            --bg-dark: #F3FAF4;
-            --bg-header: #12372A;           /* Pine Shadow (Header escuro em alto contraste!) */
-            --bg-card: #FFFFFF;             /* Cartões brancos nítidos */
+            color-scheme: light;
+            --bg-tone: #EDF5EF;
+            --bg-dark: #EDF5EF;
+            --bg-header: #12372A;
+            --bg-card: #FFFFFF;
+            --surface-0: #EDF5EF;
+            --surface-1: #FFFFFF;
+            --surface-2: #F5FAF6;
+            --surface-hover: #E4F0E7;
             --primary-dark: #12372A;
-            --primary-green: #2F6B4F;       /* Evergreen */
+            --primary-green: #2F6B4F;
             --primary-green-hover: #1E4633;
-            --text-dark: #12372A;
-            --text-light: #12372A;          /* Texto principal em Pine Shadow */
-            --text-mint: #2F6B4F;
-            --text-muted: #2F6B4F;          /* Subtextos em Evergreen com alto contraste */
-            --heading-color: #12372A;
-            --border-subtle: rgba(18, 55, 42, 0.15);
-            --card-item-bg: #FFFFFF;
-            --card-item-border: #DDEBE0;
-            --shadow-card: 0 4px 16px rgba(18, 55, 42, 0.08);
+            --text-dark: #0F291F;
+            --text-light: #0F291F;
+            --text-primary: #0F291F;
+            --text-secondary: #24533E;
+            --text-mint: #24533E;
+            --text-muted: #4A6B5B;
+            --heading-color: #0F291F;
+            --border-subtle: rgba(18, 55, 42, 0.13);
+            --card-item-bg: #F5FAF6;
+            --card-item-border: #D4E6D8;
+            --shadow-card: 0 6px 20px rgba(18, 55, 42, 0.07);
         }
 
-        /* TEMA ESCURO: Fundo Deep Forest (#091510) com Header Pine Shadow (#12372A) */
+        /* TEMA ESCURO: Fundo Deep Pine (#07120E) com Cards Elevados (#0E221A) e Header Pine Shadow (#12372A) */
         body.theme-dark {
-            --bg-tone: #091510;             /* Fundo escuro profundo de coníferas */
-            --bg-dark: #091510;
-            --bg-header: #12372A;           /* Pine Shadow (Distinto do fundo escuro!) */
-            --bg-card: #0F221B;             /* Cartão conífera rico */
-            --text-light: #F3FAF4;          /* Texto claro em Pine Mist */
-            --text-mint: #BFD8C2;          /* Destaques em Snow Sage */
-            --text-muted: #BFD8C2;
+            color-scheme: dark;
+            --bg-tone: #07120E;
+            --bg-dark: #07120E;
+            --bg-header: #12372A;
+            --bg-card: #0E221A;
+            --surface-0: #07120E;
+            --surface-1: #0E221A;
+            --surface-2: #153025;
+            --surface-hover: #1C3E30;
+            --text-light: #F3FAF4;
+            --text-primary: #F3FAF4;
+            --text-secondary: #BFD8C2;
+            --text-mint: #BFD8C2;
+            --text-muted: #8EB09A;
             --heading-color: #F3FAF4;
-            --border-subtle: rgba(191, 216, 194, 0.18);
-            --card-item-bg: rgba(191, 216, 194, 0.05);
+            --border-subtle: rgba(191, 216, 194, 0.16);
+            --card-item-bg: #153025;
             --card-item-border: rgba(191, 216, 194, 0.18);
-            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+            --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
         }
 
         * {
@@ -4088,4 +4102,167 @@ body.theme-light .admin-test-banner strong {
 
 body.theme-light .admin-test-banner i {
     color: #B45309 !important;
+}
+
+
+/* ========================================================
+   REFINAMENTO PREMIUM DOS MODOS CLARO E ESCURO (v2)
+   ======================================================== */
+
+body.theme-dark::-webkit-scrollbar,
+body.theme-dark *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+body.theme-dark::-webkit-scrollbar-track,
+body.theme-dark *::-webkit-scrollbar-track {
+    background: #07120E;
+}
+body.theme-dark::-webkit-scrollbar-thumb,
+body.theme-dark *::-webkit-scrollbar-thumb {
+    background: #1E4633;
+    border-radius: 999px;
+}
+body.theme-dark::-webkit-scrollbar-thumb:hover,
+body.theme-dark *::-webkit-scrollbar-thumb:hover {
+    background: #2F6B4F;
+}
+
+body.theme-light::-webkit-scrollbar,
+body.theme-light *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+body.theme-light::-webkit-scrollbar-track,
+body.theme-light *::-webkit-scrollbar-track {
+    background: #E4EFE7;
+}
+body.theme-light::-webkit-scrollbar-thumb,
+body.theme-light *::-webkit-scrollbar-thumb {
+    background: #9CC0A7;
+    border-radius: 999px;
+}
+body.theme-light::-webkit-scrollbar-thumb:hover,
+body.theme-light *::-webkit-scrollbar-thumb:hover {
+    background: #2F6B4F;
+}
+
+body.theme-dark .bank-unified-card,
+body.theme-dark .page-standard-header,
+body.theme-dark .custom-card,
+body.theme-dark .edu-unified-header-card,
+body.theme-dark .invest-dock-card,
+body.theme-dark .invest-rectangular-card {
+    background: var(--surface-1) !important;
+    border: 1px solid rgba(191, 216, 194, 0.16) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+body.theme-light .bank-unified-card,
+body.theme-light .page-standard-header,
+body.theme-light .custom-card,
+body.theme-light .edu-unified-header-card,
+body.theme-light .invest-dock-card,
+body.theme-light .invest-rectangular-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(18, 55, 42, 0.13) !important;
+    box-shadow: 0 6px 20px rgba(18, 55, 42, 0.07) !important;
+}
+
+.fistu-header {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.quiz-opt-btn {
+    border-radius: 14px !important;
+    background: var(--surface-2) !important;
+    border: 1.5px solid var(--card-item-border) !important;
+    border-bottom: 4px solid rgba(18, 55, 42, 0.35) !important;
+    color: var(--text-primary) !important;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease !important;
+}
+
+body.theme-dark .quiz-opt-btn:hover {
+    background: #1C3E30 !important;
+    border-color: #46926D !important;
+    color: #F3FAF4 !important;
+}
+
+body.theme-light .quiz-opt-btn {
+    background: #F5FAF6 !important;
+    border-color: #CBE0D0 !important;
+    border-bottom-color: #A7CBB0 !important;
+    color: #0F291F !important;
+}
+
+body.theme-light .quiz-opt-btn:hover {
+    background: #E4F0E7 !important;
+    border-color: #2F6B4F !important;
+    color: #0F291F !important;
+}
+
+body.theme-dark .bank-modal-box,
+body.theme-dark .modal-duo-box {
+    background: #0E221A !important;
+    color: #F3FAF4 !important;
+    border: 1px solid rgba(191, 216, 194, 0.2) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+}
+
+body.theme-dark .bank-modal-box h3,
+body.theme-dark .modal-duo-box h3 {
+    color: #F3FAF4 !important;
+}
+
+body.theme-dark .bank-modal-box p,
+body.theme-dark .modal-duo-box p,
+body.theme-dark .modal-input-field label {
+    color: #BFD8C2 !important;
+}
+
+body.theme-dark .modal-input-field input,
+body.theme-dark .modal-input-field select,
+body.theme-dark .pref-input {
+    background: #153025 !important;
+    color: #F3FAF4 !important;
+    border: 1.5px solid rgba(191, 216, 194, 0.22) !important;
+}
+
+body.theme-light .bank-modal-box,
+body.theme-light .modal-duo-box {
+    background: #FFFFFF !important;
+    color: #0F291F !important;
+    border: 1px solid rgba(18, 55, 42, 0.15) !important;
+    box-shadow: 0 24px 60px rgba(18, 55, 42, 0.2) !important;
+}
+
+body.theme-light .bank-modal-box h3,
+body.theme-light .modal-duo-box h3,
+body.theme-light .modal-input-field label {
+    color: #0F291F !important;
+}
+
+body.theme-light .bank-modal-box p,
+body.theme-light .modal-duo-box p {
+    color: #4A6B5B !important;
+}
+
+body.theme-light .modal-input-field input,
+body.theme-light .modal-input-field select,
+body.theme-light .pref-input {
+    background: #F5FAF6 !important;
+    color: #0F291F !important;
+    border: 1.5px solid #C5DCCB !important;
+}
+
+body.theme-dark .badge-supabase {
+    background: rgba(47, 107, 79, 0.25) !important;
+    color: #BFD8C2 !important;
+    border: 1px solid rgba(191, 216, 194, 0.28) !important;
+}
+
+body.theme-light .badge-supabase {
+    background: #E4F2E8 !important;
+    color: #12372A !important;
+    border: 1px solid #B5D4BE !important;
 }

@@ -1,12 +1,15 @@
 {
-  "name": "fintech-evolution-apk",
+  "name": "fistu-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Versao Android do aplicativo Fintech Evolution Pro",
+  "description": "Aplicativo Fistu - Conta Digital e Educacao Financeira (Web & Android)",
   "scripts": {
     "copy-web": "npx cap copy android",
     "android:open": "npx cap open android",
-    "android:build": "cd android && gradlew.bat assembleDebug"
+    "android:build": "cd android && gradlew.bat assembleDebug",
+    "test:backend": "python -m unittest discover -s tests -v",
+    "test:frontend": "node --test tests/frontend_crap.test.mjs",
+    "test": "npm run test:backend && npm run test:frontend"
   },
   "dependencies": {
     "@capacitor/core": "latest"

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fistu - Login</title>
+    <title>Fistu — Conta Digital & Educação Financeira</title>
     <!-- Favicon & Ícone Oficial do Site -->
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}">
@@ -11,16 +11,21 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
     <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
     <meta name="theme-color" content="#12372A">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
+    <!-- NOTIFICAÇÃO TOAST -->
     <div class="notification-container" id="successNotification">
       <div class="succsess-alert">
         <div class="alert-content">
           <div class="alert-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
               <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></path>
             </svg>
           </div>
@@ -30,61 +35,134 @@
           </div>
         </div>
         <button class="alert-close" onclick="closeNotification()">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
     </div>
 
-    <div class="retangulo" id="mainContainer">
-        
-        <div class="side side-left">
-            <div style="text-align: center; margin-bottom: 18px;"><img src="{{ url_for('static', filename='logo_fistu.png') }}" alt="Fistu" style="height: 48px; object-fit: contain;"></div>
-            <h1>Entrar</h1>
-            
-            <form id="loginForm" onsubmit="handleLogin(event)">
-                <label class="label">
-                    Nome / Email
-                    <input type="text" name="login" id="loginInput" autocomplete="off" required class="input" placeholder="Nome ou Email">
-                </label>
-
-                <label class="label">
-                    Senha
-                    <input type="password" name="senha" id="loginPassword" required class="input" placeholder="Senha">
-                </label>
-
-                <a href="javascript:void(0)" class="forgot-link" onclick="toggleForgotCard(true)">Esqueceu sua senha?</a>
-
-                <button type="submit" class="btn-primary">ENTRAR</button>
-            </form>
-
-            <div class="card-forgot-overlay" id="forgotOverlay">
-                <div class="card-forgot">
-                  <div class="BG">
-                    <svg viewBox="0 0 512 512" class="ionicon" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M256 176a80 80 0 1080 80 80.24 80.24 0 00-80-80zm172.72 80a165.53 165.53 0 01-1.64 22.34l48.69 38.12a11.59 11.59 0 012.63 14.78l-46.06 79.52a11.64 11.64 0 01-14.14 4.93l-57.25-23a176.56 176.56 0 01-38.82 22.67l-8.56 60.78a11.93 11.93 0 01-11.51 9.86h-92.12a12 12 0 01-11.51-9.53l-8.56-60.78A169.3 169.3 0 01151.05 393L93.8 416a11.64 11.64 0 01-14.14-4.92L33.6 331.57a11.59 11.59 0 012.63-14.78l48.69-38.12A174.58 174.58 0 0183.28 256a165.53 165.53 0 011.64-22.34l-48.69-38.12a11.59 11.59 0 01-2.63-14.78l46.06-79.52a11.64 11.64 0 0114.14-4.93l57.25 23a176.56 176.56 0 0138.82-22.67l8.56-60.78A11.93 11.93 0 01209.94 26h92.12a12 12 0 0111.51 9.53l8.56 60.78A169.3 169.3 0 01361 119l57.2-23a11.64 11.64 0 0114.14 4.92l46.06 79.52a11.59 11.59 0 01-2.63 14.78l-48.69 38.12a174.58 174.58 0 011.64 22.66z"></path>
-                    </svg>
-                  </div>
-                  <div class="content">
-                    <p class="heading">Perdeu a senha?</p>
-                    <p class="sub-sub-heading">Insira o seu e-mail para recuperar</p>
-                    <input class="email" placeholder="Seu email" type="email" />
-                    <button type="button" class="card-btn" onclick="toggleForgotCard(false)">Enviar Email</button>
-                    <button type="button" class="btn-cancel" onclick="toggleForgotCard(false)">Cancelar</button>
-                  </div>
-                </div>
+    <!-- TOPBAR ESTILO BLOOM -->
+    <header class="auth-topbar">
+        <div class="auth-topbar-inner">
+            <a href="{{ url_for('login') }}" class="auth-brand">
+                <img src="{{ url_for('static', filename='logo_fistu.png') }}" alt="Fistu">
+            </a>
+            <nav class="auth-nav-links">
+                <span class="auth-nav-item active">Para jovens</span>
+                <span class="auth-nav-item">Conta Digital</span>
+                <span class="auth-nav-item">Investimentos</span>
+                <span class="auth-nav-item">Trilha Educação</span>
+            </nav>
+            <div class="auth-topbar-actions">
+                <a href="{{ url_for('admin_login') }}" class="pill-btn-outline">
+                    <span class="pill-icon-dark"><i class="fa-solid fa-shield-halved"></i></span>
+                    <span>Admin</span>
+                </a>
+                <button type="button" class="pill-btn-mint" onclick="if(!isRegisterMode) toggleAuthMode();">
+                    <span class="pill-icon-forest"><i class="fa-solid fa-user-plus"></i></span>
+                    <span>Abrir minha conta</span>
+                </button>
             </div>
         </div>
+    </header>
 
-        <div class="side side-right">
-            <div style="text-align: center; margin-bottom: 16px;"><img src="{{ url_for('static', filename='logo_icon_white.png') }}" alt="Fistu" style="height: 64px; object-fit: contain;"></div>
-            <h1>Seja bem-vindo!</h1>
-            <p class="sub-text">Insira seus dados pessoais e comece sua jornada conosco</p>
-            <button class="btn-outline">CADASTRAR-SE</button>
+    <!-- HERO AUTH CONTAINER -->
+    <main class="auth-hero-stage">
+        <div class="retangulo" id="mainContainer">
+
+            <!-- LADO ESQUERDO: FORMULÁRIO -->
+            <div class="side side-left">
+                <div class="auth-kicker">
+                    <span class="kicker-line"></span>
+                    <span>CONTA DIGITAL + EDUCAÇÃO</span>
+                </div>
+                <h1>Entrar</h1>
+                <p class="auth-lead">Acesse sua conta Fistu, acompanhe seu saldo e evolua na trilha de educação financeira.</p>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <label class="label">
+                        Nome ou E-mail
+                        <input type="text" name="login" id="loginInput" autocomplete="off" required class="input" placeholder="seu.email@fistu.com">
+                    </label>
+
+                    <label class="label">
+                        Senha
+                        <input type="password" name="senha" id="loginPassword" required class="input" placeholder="••••••••">
+                    </label>
+
+                    <a href="javascript:void(0)" class="forgot-link" onclick="toggleForgotCard(true)">Esqueceu sua senha?</a>
+
+                    <button type="submit" class="btn-primary">ENTRAR</button>
+                </form>
+
+                <div class="auth-trust-row">
+                    <span><i class="fa-solid fa-lock"></i> 100% gratuito</span>
+                    <span><i class="fa-solid fa-bolt"></i> Pix na hora</span>
+                    <span><i class="fa-solid fa-graduation-cap"></i> Aprenda e ganhe</span>
+                </div>
+
+                <!-- OVERLAY ESQUECI MINHA SENHA -->
+                <div class="card-forgot-overlay" id="forgotOverlay">
+                    <div class="card-forgot">
+                      <div class="BG">
+                        <svg viewBox="0 0 512 512" class="ionicon" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M256 176a80 80 0 1080 80 80.24 80.24 0 00-80-80zm172.72 80a165.53 165.53 0 01-1.64 22.34l48.69 38.12a11.59 11.59 0 012.63 14.78l-46.06 79.52a11.64 11.64 0 01-14.14 4.93l-57.25-23a176.56 176.56 0 01-38.82 22.67l-8.56 60.78a11.93 11.93 0 01-11.51 9.86h-92.12a12 12 0 01-11.51-9.53l-8.56-60.78A169.3 169.3 0 01151.05 393L93.8 416a11.64 11.64 0 01-14.14-4.92L33.6 331.57a11.59 11.59 0 012.63-14.78l48.69-38.12A174.58 174.58 0 0183.28 256a165.53 165.53 0 011.64-22.34l-48.69-38.12a11.59 11.59 0 01-2.63-14.78l46.06-79.52a11.64 11.64 0 0114.14-4.93l57.25 23a176.56 176.56 0 0138.82-22.67l8.56-60.78A11.93 11.93 0 01209.94 26h92.12a12 12 0 0111.51 9.53l8.56 60.78A169.3 169.3 0 01361 119l57.2-23a11.64 11.64 0 0114.14 4.92l46.06 79.52a11.59 11.59 0 01-2.63 14.78l-48.69 38.12a174.58 174.58 0 011.64 22.66z"></path>
+                        </svg>
+                      </div>
+                      <div class="content">
+                        <p class="heading">Perdeu a senha?</p>
+                        <p class="sub-sub-heading">Insira o seu e-mail para recuperar o acesso</p>
+                        <input class="email" placeholder="seu.email@fistu.com" type="email" />
+                        <button type="button" class="card-btn" onclick="toggleForgotCard(false)">Enviar E-mail</button>
+                        <button type="button" class="btn-cancel" onclick="toggleForgotCard(false)">Cancelar</button>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LADO DIREITO: SHOWCASE FISTU (PALETA SLIDE + INSPIRAÇÃO BLOOM) -->
+            <div class="side side-right">
+                <div class="showcase-glow"></div>
+
+                <div class="showcase-chip chip-top">
+                    <span class="chip-icon-box"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span>Educação que rende <strong>+R$ 5,00</strong></span>
+                </div>
+
+                <div class="showcase-card-mockup">
+                    <div class="mockup-top">
+                        <img src="{{ url_for('static', filename='logo_fistu_white.png') }}" alt="Fistu" class="mockup-logo">
+                        <span class="mockup-badge">DIGITAL</span>
+                    </div>
+                    <div class="mockup-chip-row">
+                        <div class="emv-chip"></div>
+                        <i class="fa-solid fa-wifi contactless-ico"></i>
+                    </div>
+                    <div class="mockup-number">4532 •••• •••• 9012</div>
+                    <div class="mockup-bottom">
+                        <span>CONTA JOVEM FISTU</span>
+                        <span>+100% CDI</span>
+                    </div>
+                </div>
+
+                <div class="showcase-chip chip-bottom">
+                    <span class="chip-icon-box mint"><i class="fa-solid fa-check"></i></span>
+                    <div>
+                        <strong>Conta aprovada</strong>
+                        <small>Sem anuidade e sem surpresas</small>
+                    </div>
+                </div>
+
+                <div class="showcase-copy">
+                    <h1>Seja bem-vindo!</h1>
+                    <p class="sub-text">Fintech + educação para jovens: controle seu dinheiro de forma clara, interativa e gratuita.</p>
+                    <button class="btn-outline">CADASTRAR-SE</button>
+                </div>
+            </div>
+
         </div>
-
-    </div>
+    </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

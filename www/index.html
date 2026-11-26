@@ -14,16 +14,23 @@
     <meta name="theme-color" content="#12372A">
     <!-- FontAwesome 6 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Supabase JS Client -->
-    <script src="supabase.js"></script>
-    <script>
-        if (!window.supabase) {
-            document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');
-        }
-    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="theme-dark">
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('fistu_theme');
+                if (savedTheme === 'claro') {
+                    document.body.classList.remove('theme-dark');
+                    document.body.classList.add('theme-light');
+                } else {
+                    document.body.classList.remove('theme-light');
+                    document.body.classList.add('theme-dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- NOTIFICAÇÃO TOAST FLUTUANTE -->
     <div class="notification-container" id="fistuNotification" style="position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; left: 16px; margin: 0 auto; max-width: 360px; z-index: 3000; transform: translateY(-120px); opacity: 0; transition: all 0.4s ease;">
@@ -443,7 +450,7 @@
                         <p>Altere sua foto de perfil, personalize seu nome de exibição e alterne entre o tema claro e escuro.</p>
                     </div>
                     <div class="badge-supabase" id="badgeStatusPersonalizacao">
-                        <i class="fa-solid fa-circle-check"></i> Sincronizado com Supabase
+                        <i class="fa-solid fa-database"></i> Banco de Dados JSON
                     </div>
                 </div>
 
@@ -583,6 +590,26 @@
                                 <i class="fa-solid fa-floppy-disk"></i> Salvar Preferências
                             </button>
                             <span id="msgFeedbackSalvar" style="font-size: 0.88rem; font-weight: 700; color: #10B981;"></span>
+                        </div>
+                    </div>
+
+                    <!-- CARD 4: BANCO DE DADOS JSON (EXPORTAR / IMPORTAR) -->
+                    <div class="custom-card">
+                        <div class="custom-card-header">
+                            <h3><i class="fa-solid fa-file-code" style="color: #2F6B4F;"></i> Banco de Dados (.json)</h3>
+                            <span class="custom-card-badge">database.json</span>
+                        </div>
+                        <p class="card-subtext" style="margin-bottom: 14px;">
+                            Seus dados são armazenados no formato padronizado <code>database.json</code>. Você pode exportar um backup ou importar um arquivo existente a qualquer momento.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                            <button type="button" class="btn-save-pref" onclick="exportarBancoJson()" style="padding: 10px 18px; font-size: 0.85rem;">
+                                <i class="fa-solid fa-download"></i> Exportar database.json
+                            </button>
+                            <label class="btn-outline-pref" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; cursor: pointer;">
+                                <i class="fa-solid fa-upload"></i> Importar .json
+                                <input type="file" accept=".json,application/json" onchange="importarBancoJson(event)" style="display: none;">
+                            </label>
                         </div>
                     </div>
 
@@ -845,21 +872,98 @@
 div>
 
     <!-- ========================================================
-         JAVASCRIPT: SUPABASE SDK, LÓGICA DO APP E DA TRILHA
+         JAVASCRIPT: BANCO DE DADOS JSON, LÓGICA DO APP E DA TRILHA
          ======================================================== -->
     <script>
-        // CONFIGURAÇÕES DO SUPABASE
-        const SUPABASE_URL = "https://hzhetvhmvsxavjyufcpz.supabase.co";
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6aGV0dmhtdnN4YXZqeXVmY3B6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NjAyNDgsImV4cCI6MjEwNjQzNjI0OH0.5HQ1C9X8bpdPyC1zv2JHvOS7xUlRMQmwE2d9_Gvt3FQ";
-
-        let dbClient = null;
-        try {
-            if (window.supabase && typeof window.supabase.createClient === 'function') {
-                dbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // BANCO DE DADOS EM FORMATO JSON (database.json + persistência local)
+        const FISTU_DB_STORAGE_KEY = 'fistu_database_json';
+        const JsonDB = {
+            _defaultSchema() {
+                return {
+                    meta: {
+                        version: 1,
+                        next_user_id: 2,
+                        updated_at: new Date().toISOString()
+                    },
+                    usuarios: [
+                        {
+                            id: 1,
+                            nome: 'Administrador',
+                            email: 'admin@fistu.com',
+                            tipo: 'admin',
+                            modo_anonimo_padrao: false,
+                            notificar_status: true,
+                            tema: 'escuro',
+                            saldo: 0.0,
+                            investimentos: 0.0,
+                            trilha_progresso: null,
+                            trilha_xp: 0,
+                            trilha_streak: 1,
+                            trilha_coins: 0,
+                            trilha_hearts: 5,
+                            trilha_nivel_atual: 0,
+                            trilha_ultima_missao: null,
+                            foto_perfil: '',
+                            tom_verde: '#0b3d2c'
+                        }
+                    ]
+                };
+            },
+            load() {
+                try {
+                    const raw = localStorage.getItem(FISTU_DB_STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && Array.isArray(parsed.usuarios)) {
+                            return parsed;
+                        }
+                    }
+                    // Migração automática de dados legados caso existam
+                    const legacy = JSON.parse(localStorage.getItem('fistu_local_users') || '[]');
+                    const db = this._defaultSchema();
+                    if (Array.isArray(legacy) && legacy.length > 0) {
+                        legacy.forEach(u => {
+                            const exists = db.usuarios.some(x => x.email && u.email && x.email.toLowerCase() === u.email.toLowerCase());
+                            if (!exists) db.usuarios.push(u);
+                        });
+                        const maxId = db.usuarios.reduce((m, u) => Math.max(m, Number(u.id) || 0), 1);
+                        db.meta.next_user_id = maxId + 1;
+                    }
+                    this.save(db);
+                    return db;
+                } catch (e) {
+                    const db = this._defaultSchema();
+                    this.save(db);
+                    return db;
+                }
+            },
+            save(db) {
+                try {
+                    db.meta = db.meta || { version: 1, next_user_id: 1 };
+                    db.meta.updated_at = new Date().toISOString();
+                    localStorage.setItem(FISTU_DB_STORAGE_KEY, JSON.stringify(db, null, 2));
+                    localStorage.setItem('fistu_local_users', JSON.stringify(db.usuarios || []));
+                } catch (e) {
+                    console.warn('Erro ao salvar database.json:', e);
+                }
+            },
+            async seedFromFile() {
+                if (localStorage.getItem(FISTU_DB_STORAGE_KEY)) return;
+                try {
+                    const resp = await fetch('database.json', { cache: 'no-store' });
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        if (data && Array.isArray(data.usuarios)) {
+                            this.save(data);
+                        }
+                    }
+                } catch (e) {
+                    // Em modo file:// (APK offline) usa o schema padrão automaticamente
+                    this.load();
+                }
             }
-        } catch(e) {
-            console.warn("Supabase init:", e);
-        }
+        };
+        JsonDB.seedFromFile();
 
         // POOL COMPLETO DE QUESTÕES (60 QUESTÕES TÉCNICAS E DESAFIADORAS)
         const makeQuestion = (q, correct, wrongA, wrongB) => ({
@@ -1056,10 +1160,10 @@ div>
             }
         }
 
-        // --- ARMAZENAMENTO LOCAL RESILIENTE (ZERO ERROS DE REDE) ---
+        // --- ARMAZENAMENTO JSON (database.json) ---
         function getLocalUsers() {
             try {
-                return JSON.parse(localStorage.getItem('fistu_local_users') || '[]');
+                return JsonDB.load().usuarios || [];
             } catch(e) {
                 return [];
             }
@@ -1067,17 +1171,71 @@ div>
 
         function saveLocalUser(user) {
             try {
-                const users = getLocalUsers();
+                const db = JsonDB.load();
+                const users = db.usuarios || [];
                 const idx = users.findIndex(u => (u.email && user.email && u.email.toLowerCase() === user.email.toLowerCase()) || u.id === user.id);
                 if (idx >= 0) {
                     users[idx] = { ...users[idx], ...user };
                 } else {
+                    if (!user.id) {
+                        user.id = db.meta.next_user_id || (users.length + 1);
+                    }
+                    db.meta.next_user_id = Math.max(Number(db.meta.next_user_id) || 1, Number(user.id) + 1);
                     users.push(user);
                 }
-                localStorage.setItem('fistu_local_users', JSON.stringify(users));
+                db.usuarios = users;
+                JsonDB.save(db);
             } catch(e) {
-                console.warn('Erro ao salvar localUser:', e);
+                console.warn('Erro ao salvar usuário no database.json:', e);
             }
+        }
+
+        function exportarBancoJson() {
+            try {
+                const db = JsonDB.load();
+                const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'database.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                exibirNotificacao('Backup Exportado!', 'Arquivo database.json baixado com sucesso.');
+            } catch (e) {
+                exibirNotificacao('Erro', 'Não foi possível exportar o arquivo JSON.', true);
+            }
+        }
+
+        function importarBancoJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (!parsed || !Array.isArray(parsed.usuarios)) {
+                        exibirNotificacao('Arquivo Inválido', 'O JSON selecionado não segue a estrutura do database.json.', true);
+                        return;
+                    }
+                    JsonDB.save(parsed);
+                    if (currentUser) {
+                        const updated = parsed.usuarios.find(u =>
+                            (u.email && currentUser.email && u.email.toLowerCase() === currentUser.email.toLowerCase()) ||
+                            u.id === currentUser.id
+                        );
+                        if (updated) {
+                            inicializarAppComUsuario(updated);
+                        }
+                    }
+                    exibirNotificacao('Banco Importado!', `${parsed.usuarios.length} conta(s) carregada(s) do arquivo JSON.`);
+                } catch (err) {
+                    exibirNotificacao('Erro ao Importar', 'Arquivo JSON malformado.', true);
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
         }
 
         async function executarLogin(e) {
@@ -1091,31 +1249,10 @@ div>
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Entrando...';
 
             try {
-                // 1. Tenta consulta ao Supabase de forma segura e não-bloqueante
-                if (dbClient) {
-                    try {
-                        let query = dbClient.from('Usuarios').select('*');
-                        if (emailOrUser.includes('@')) {
-                            query = query.eq('email', emailOrUser);
-                        } else {
-                            query = query.or(`email.eq.${emailOrUser},nome.eq.${emailOrUser}`);
-                        }
-                        const { data, error } = await query.limit(1);
-                        if (!error && data && data.length > 0) {
-                            const user = data[0];
-                            saveLocalUser(user);
-                            inicializarAppComUsuario(user);
-                            return;
-                        }
-                    } catch (supabaseErr) {
-                        console.warn("Supabase indisponível/offline, usando dados locais:", supabaseErr);
-                    }
-                }
-
-                // 2. Busca nos usuários cadastrados localmente
+                // 1. Busca no banco de dados JSON
                 const localUsers = getLocalUsers();
-                const foundUser = localUsers.find(u => 
-                    (u.email && u.email.toLowerCase() === emailOrUser.toLowerCase()) || 
+                const foundUser = localUsers.find(u =>
+                    (u.email && u.email.toLowerCase() === emailOrUser.toLowerCase()) ||
                     (u.nome && u.nome.toLowerCase() === emailOrUser.toLowerCase())
                 );
 
@@ -1124,10 +1261,12 @@ div>
                     return;
                 }
 
-                // 3. Fallback inteligente instantâneo (Admin ou Usuário)
+                // 2. Cria conta instantânea no banco JSON caso não exista
                 const isUserAdmin = emailOrUser.toLowerCase().includes('admin');
+                const db = JsonDB.load();
+                const nextId = isUserAdmin ? 1 : (db.meta.next_user_id || Date.now());
                 const mockUser = {
-                    id: isUserAdmin ? 1 : Date.now(),
+                    id: nextId,
                     nome: emailOrUser.split('@')[0],
                     email: emailOrUser.includes('@') ? emailOrUser : emailOrUser + '@fistu.com',
                     tipo: isUserAdmin ? 'admin' : 'usuario',
@@ -1139,7 +1278,7 @@ div>
                     trilha_coins: 0,
                     trilha_hearts: 5,
                     trilha_nivel_atual: 0,
-                    tema: 'escuro',
+                    tema: localStorage.getItem('fistu_theme') || 'escuro',
                     foto_perfil: ''
                 };
                 saveLocalUser(mockUser);
@@ -1168,8 +1307,10 @@ div>
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Criando conta...';
 
             try {
+                const db = JsonDB.load();
+                const nextId = db.meta.next_user_id || Date.now();
                 const novoUsuario = {
-                    id: Date.now(),
+                    id: nextId,
                     nome: nome,
                     email: email,
                     tipo: email.toLowerCase().includes('admin') ? 'admin' : 'usuario',
@@ -1181,23 +1322,11 @@ div>
                     trilha_coins: 0,
                     trilha_hearts: 5,
                     trilha_nivel_atual: 0,
-                    tema: 'escuro',
+                    tema: localStorage.getItem('fistu_theme') || 'escuro',
                     foto_perfil: ''
                 };
 
-                // Tenta gravar no Supabase de forma não-bloqueante
-                if (dbClient) {
-                    try {
-                        const { data, error } = await dbClient.from('Usuarios').insert([novoUsuario]).select();
-                        if (!error && data && data.length > 0) {
-                            novoUsuario.id = data[0].id;
-                        }
-                    } catch (supabaseErr) {
-                        console.warn("Supabase offline, conta registrada localmente:", supabaseErr);
-                    }
-                }
-
-                // Salva localmente com persistência garantida
+                // Salva no banco JSON com persistência garantida
                 saveLocalUser(novoUsuario);
                 inicializarAppComUsuario(novoUsuario);
                 exibirNotificacao('Conta Criada!', `Bem-vindo à Fistu, ${nome}!`);
@@ -1395,17 +1524,6 @@ div>
             currentUser.investimentos = investAtual;
             localStorage.setItem('fistu_logged_user', JSON.stringify(currentUser));
             saveLocalUser(currentUser);
-
-            if (dbClient && currentUser.id) {
-                try {
-                    await dbClient.from('Usuarios').update({
-                        saldo: saldoAtual,
-                        investimentos: investAtual
-                    }).eq('id', currentUser.id);
-                } catch(e) {
-                    console.warn("Sync saldo Supabase:", e);
-                }
-            }
         }
 
         async function confirmarDeposito() {
@@ -1790,17 +1908,6 @@ div>
 
             atualizarStatsBar();
             atualizarUserTrailSub();
-
-            if (dbClient && currentUser.id) {
-                dbClient.from('Usuarios').update({
-                    trilha_xp: eduState.xp,
-                    trilha_streak: eduState.streak,
-                    trilha_coins: eduState.coins,
-                    trilha_hearts: eduState.hearts,
-                    trilha_progresso: JSON.stringify(eduState.progress),
-                    trilha_nivel_atual: selectedLevel
-                }).eq('id', currentUser.id).then(() => {}).catch(e => console.warn(e));
-            }
         }
 
         function atualizarStatsBar() {
@@ -1858,6 +1965,7 @@ div>
             if (estadoPersonalizacao.tema === 'claro') {
                 body.classList.remove('theme-dark');
                 body.classList.add('theme-light');
+                try { localStorage.setItem('fistu_theme', 'claro'); } catch(e) {}
 
                 if (cardClaro) cardClaro.classList.add('selected');
                 if (cardEscuro) cardEscuro.classList.remove('selected');
@@ -1867,6 +1975,7 @@ div>
             } else {
                 body.classList.remove('theme-light');
                 body.classList.add('theme-dark');
+                try { localStorage.setItem('fistu_theme', 'escuro'); } catch(e) {}
 
                 if (cardEscuro) cardEscuro.classList.add('selected');
                 if (cardClaro) cardClaro.classList.remove('selected');
@@ -1992,7 +2101,7 @@ div>
                 feedback.innerText = '✓ Preferências salvas com sucesso!';
                 setTimeout(() => { feedback.innerText = ''; }, 3500);
             }
-            exibirNotificacao('Sucesso', 'Configurações sincronizadas no Supabase.');
+            exibirNotificacao('Sucesso', 'Configurações salvas no banco de dados JSON.');
         }
 
         function salvarPersonalizacaoSupabase(payload) {
@@ -2000,12 +2109,6 @@ div>
             Object.assign(currentUser, payload);
             localStorage.setItem('fistu_logged_user', JSON.stringify(currentUser));
             saveLocalUser(currentUser);
-
-            if (dbClient && currentUser.id) {
-                dbClient.from('Usuarios').update(payload).eq('id', currentUser.id)
-                    .then(() => {})
-                    .catch(e => console.warn("Erro ao salvar perfil no Supabase:", e));
-            }
         }
 
         // --- SISTEMA DE TOAST NOTIFICATIONS ---
@@ -2650,7 +2753,7 @@ div>
             const idx = users.findIndex(u => u.id == uid);
             if (idx >= 0) {
                 users[idx].saldo = novoValor;
-                localStorage.setItem('fistu_local_users', JSON.stringify(users));
+                saveLocalUser(users[idx]);
             }
 
             if (currentUser && currentUser.id == uid) {
@@ -2670,7 +2773,7 @@ div>
             const idx = users.findIndex(u => u.id == uid);
             if (idx >= 0) {
                 users[idx].tipo = (users[idx].tipo === 'admin') ? 'usuario' : 'admin';
-                localStorage.setItem('fistu_local_users', JSON.stringify(users));
+                saveLocalUser(users[idx]);
                 if (currentUser && currentUser.id == uid) {
                     currentUser.tipo = users[idx].tipo;
                     isAdmin = (currentUser.tipo === 'admin');
@@ -2691,11 +2794,13 @@ div>
         }
 
         function adminResetarBancoLocal() {
-            if (!confirm('Deseja realmente limpar todo o histórico e redefinir o banco local para o padrão de fábrica?')) return;
+            if (!confirm('Deseja realmente limpar todo o histórico e redefinir o banco JSON para o padrão de fábrica?')) return;
             localStorage.removeItem('fistu_historico');
             localStorage.removeItem('fistu_carteira_invest');
             localStorage.removeItem('fistu_edu_state');
-            exibirNotificacao('Cache Resetado', 'Recarregando aplicação...');
+            localStorage.removeItem('fistu_database_json');
+            localStorage.removeItem('fistu_local_users');
+            exibirNotificacao('Banco JSON Resetado', 'Recarregando aplicação...');
             setTimeout(() => window.location.reload(), 1000);
         }
 
