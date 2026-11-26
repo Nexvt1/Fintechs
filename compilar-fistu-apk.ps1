@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # COMPILADOR NATIVO DO APK ANDROID FISTU (Fistu.apk)
 # Gera o APK assinado e salva automaticamente na pasta Downloads
 # ==============================================================================
@@ -119,7 +119,7 @@ $ManifestXml = @'
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+        android:theme="@android:style/Theme.NoTitleBar"
         android:hardwareAccelerated="true"
         android:usesCleartextTraffic="true">
         <activity
@@ -137,16 +137,18 @@ $ManifestXml = @'
 '@
 [System.IO.File]::WriteAllText((Join-Path $WorkDir "AndroidManifest.xml"), $ManifestXml, $Utf8NoBom)
 
-# MainActivity.java (WebView nativa de alta performance carregando os assets locais da Fistu)
+# MainActivity.java (WebView nativa otimizada para acessibilidade e UX mobile Fistu)
 $MainActivityJava = @'
 package br.com.fintech.evolution;
 
 import android.app.Activity;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -159,10 +161,18 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            Window window = getWindow();
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(Color.parseColor("#12372A"));
+            window.setNavigationBarColor(Color.parseColor("#0E221A"));
+        }
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#000000"));
+        webView.setBackgroundColor(Color.parseColor("#07120E"));
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setVerticalScrollBarEnabled(false);
 
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
@@ -172,10 +182,19 @@ public class MainActivity extends Activity {
         ws.setAllowContentAccess(true);
         ws.setLoadWithOverviewMode(true);
         ws.setUseWideViewPort(true);
+        ws.setSupportZoom(false);
+        ws.setBuiltInZoomControls(false);
+        ws.setDisplayZoomControls(false);
         ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
 
         webView.setWebChromeClient(new WebChromeClient());
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                view.evaluateJavascript("document.body.classList.add('is-android-apk');", null);
+            }
+        });
 
         setContentView(webView);
         webView.loadUrl("file:///android_asset/index.html");
@@ -183,8 +202,22 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "(function(){ return window.handleAndroidBack ? window.handleAndroidBack() : 'exit'; })()",
+                new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        if (value == null || !value.contains("handled")) {
+                            if (webView.canGoBack()) {
+                                webView.goBack();
+                            } else {
+                                MainActivity.super.onBackPressed();
+                            }
+                        }
+                    }
+                }
+            );
         } else {
             super.onBackPressed();
         }
