@@ -33,16 +33,16 @@
     </script>
 
     <!-- NOTIFICAÇÃO TOAST FLUTUANTE -->
-    <div class="notification-container" id="fistuNotification" style="position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; left: 16px; margin: 0 auto; max-width: 360px; z-index: 3000; transform: translateY(-120px); opacity: 0; transition: all 0.4s ease;">
-      <div class="succsess-alert" style="display: flex; align-items: center; justify-content: space-between; border-radius: 14px; background: #12372A; border: 1px solid #2F6B4F; padding: 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); color: white;">
-        <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="notification-container" id="fistuNotification" role="status" aria-live="polite" style="position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; left: 16px; margin: 0 auto; max-width: 360px; z-index: 3000; transform: translateY(-120px); opacity: 0; transition: all 0.35s ease;">
+      <div class="succsess-alert" style="display: flex; align-items: center; justify-content: space-between; border-radius: 14px; background: #12372A; border: 1px solid #2F6B4F; padding: 12px 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.5); color: #F3FAF4;">
+        <div style="display: flex; align-items: center; gap: 12px;">
           <i id="notifIcon" class="fa-solid fa-circle-check" style="color: #86EFAC; font-size: 1.25rem;"></i>
           <div>
-            <p id="notifTitle" style="font-size: 12px; font-weight: 800;">Operação Concluída</p>
-            <p id="notifDesc" style="font-size: 11px; color: #BFD8C2;">Transação realizada com sucesso.</p>
+            <p id="notifTitle" style="font-size: 13px; font-weight: 800; line-height: 1.25;">Operação Concluída</p>
+            <p id="notifDesc" style="font-size: 12px; color: #DCEEE0; margin-top: 2px;">Transação realizada com sucesso.</p>
           </div>
         </div>
-        <button onclick="fecharNotificacao()" style="background: transparent; border: none; color: #BFD8C2; cursor: pointer; font-size: 1rem; padding: 4px;">
+        <button type="button" onclick="fecharNotificacao()" aria-label="Fechar notificação" style="background: transparent; border: none; color: #DCEEE0; cursor: pointer; font-size: 1rem; padding: 4px;">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -449,7 +449,7 @@
                         <h2><i class="fa-solid fa-sliders"></i> Personalização da Conta</h2>
                         <p>Altere sua foto de perfil, personalize seu nome de exibição e alterne entre o tema claro e escuro.</p>
                     </div>
-                    <div class="badge-supabase" id="badgeStatusPersonalizacao">
+                    <div class="badge-db-status" id="badgeStatusPersonalizacao">
                         <i class="fa-solid fa-database"></i> Banco de Dados JSON
                     </div>
                 </div>
@@ -561,7 +561,7 @@
                             </div>
                             <div class="pref-input-group">
                                 <label><i class="fa-solid fa-envelope"></i> E-mail Cadastrado:</label>
-                                <input type="email" id="prefInputEmail" class="pref-input" value="" disabled style="opacity: 0.65; cursor: not-allowed; background: rgba(255,255,255,0.05);">
+                                <input type="email" id="prefInputEmail" class="pref-input pref-input-readonly" value="" disabled>
                             </div>
                         </div>
 
@@ -618,21 +618,21 @@
         </div>
 
         <!-- BOTTOM NAVIGATION BAR (SEÇÕES DO APK / MOBILE NA PARTE INFERIOR) -->
-        <nav class="bottom-nav-bar" id="bottomNavBar">
-            <button class="bottom-nav-item active" id="bNavConta" onclick="mudarAba('conta')" title="Início">
-                <i class="fa-solid fa-wallet"></i>
+        <nav class="bottom-nav-bar" id="bottomNavBar" role="navigation" aria-label="Navegação principal">
+            <button class="bottom-nav-item active" id="bNavConta" onclick="mudarAba('conta')" title="Início" aria-label="Aba Início">
+                <span class="bnav-icon-pill"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
                 <span>Início</span>
             </button>
-            <button class="bottom-nav-item" id="bNavEdu" onclick="mudarAba('educacao')" title="Trilha">
-                <i class="fa-solid fa-graduation-cap"></i>
+            <button class="bottom-nav-item" id="bNavEdu" onclick="mudarAba('educacao')" title="Trilha" aria-label="Aba Trilha de Educação">
+                <span class="bnav-icon-pill"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
                 <span>Trilha</span>
             </button>
-            <button class="bottom-nav-item" id="bNavInvestir" onclick="mudarAba('investir')" title="Investir">
-                <i class="fa-solid fa-chart-line"></i>
+            <button class="bottom-nav-item" id="bNavInvestir" onclick="mudarAba('investir')" title="Investir" aria-label="Aba Investimentos">
+                <span class="bnav-icon-pill"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
                 <span>Investir</span>
             </button>
-            <button class="bottom-nav-item" id="bNavPersonalizacao" onclick="mudarAba('personalizacao')" title="Perfil">
-                <i class="fa-solid fa-sliders"></i>
+            <button class="bottom-nav-item" id="bNavPersonalizacao" onclick="mudarAba('personalizacao')" title="Perfil" aria-label="Aba Perfil e Personalização">
+                <span class="bnav-icon-pill"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
                 <span>Perfil</span>
             </button>
         </nav>
@@ -1518,7 +1518,7 @@ div>
             document.getElementById('modalPix').classList.add('active');
         }
 
-        async function sincronizarSaldoSupabase() {
+        async function sincronizarSaldoLocal() {
             if (!currentUser) return;
             currentUser.saldo = saldoAtual;
             currentUser.investimentos = investAtual;
@@ -1536,7 +1536,7 @@ div>
             atualizarDisplaysSaldo();
             fecharModais();
             exibirNotificacao('Depósito Concluído!', `Adicionado ${formatarMoeda(val)} ao seu saldo.`);
-            await sincronizarSaldoSupabase();
+            await sincronizarSaldoLocal();
         }
 
         async function confirmarPix() {
@@ -1558,7 +1558,7 @@ div>
             atualizarDisplaysSaldo();
             fecharModais();
             exibirNotificacao('Pix Enviado!', `Transferência de ${formatarMoeda(val)} realizada com sucesso.`);
-            await sincronizarSaldoSupabase();
+            await sincronizarSaldoLocal();
         }
 
         async function confirmarInvestimento() {
@@ -1579,7 +1579,7 @@ div>
             renderizarCarteiraInvestimentos();
             fecharModais();
             exibirNotificacao('Aporte Concluído!', `Aplicado ${formatarMoeda(val)} em ${prod}.`);
-            await sincronizarSaldoSupabase();
+            await sincronizarSaldoLocal();
         }
 
         async function confirmarResgate() {
@@ -1599,7 +1599,7 @@ div>
             renderizarCarteiraInvestimentos();
             fecharModais();
             exibirNotificacao('Resgate Realizado!', `Transferido ${formatarMoeda(val)} para seu saldo em conta.`);
-            await sincronizarSaldoSupabase();
+            await sincronizarSaldoLocal();
         }
 
         // --- SISTEMA DUOLINGO TRILHA ---
@@ -1845,7 +1845,7 @@ div>
                 saldoAtual += 5.0; // Bônus de R$ 5,00 no saldo!
                 atualizarDisplaysSaldo();
                 salvarEduState();
-                await sincronizarSaldoSupabase();
+                await sincronizarSaldoLocal();
 
                 renderLevelTabs();
                 renderDuoPath();
@@ -1987,7 +1987,7 @@ div>
 
         function selecionarTemaInterface(tema) {
             aplicarTemaInterface(tema);
-            salvarPersonalizacaoSupabase({ tema: tema });
+            salvarPersonalizacaoLocal({ tema: tema });
         }
 
         function alternarTemaRapido() {
@@ -2050,7 +2050,7 @@ div>
             reader.onload = function(e) {
                 const base64Data = e.target.result;
                 atualizarFotoPerfilUI(base64Data);
-                salvarPersonalizacaoSupabase({ foto_perfil: base64Data });
+                salvarPersonalizacaoLocal({ foto_perfil: base64Data });
                 exibirNotificacao('Foto de Perfil', 'Foto atualizada com sucesso!');
             };
             reader.readAsDataURL(file);
@@ -2063,13 +2063,13 @@ div>
             </svg>`;
             const dataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
             atualizarFotoPerfilUI(dataUrl);
-            salvarPersonalizacaoSupabase({ foto_perfil: dataUrl });
+            salvarPersonalizacaoLocal({ foto_perfil: dataUrl });
             exibirNotificacao('Avatar Definido', 'Novo avatar aplicado com sucesso!');
         }
 
         function removerFotoDoUsuario() {
             atualizarFotoPerfilUI('');
-            salvarPersonalizacaoSupabase({ foto_perfil: '' });
+            salvarPersonalizacaoLocal({ foto_perfil: '' });
             exibirNotificacao('Foto Removida', 'Foto restaurada para a inicial.');
         }
 
@@ -2088,7 +2088,7 @@ div>
             const notif = document.getElementById('prefCheckNotif').checked;
             const anon = document.getElementById('prefCheckAnon').checked;
 
-            salvarPersonalizacaoSupabase({
+            salvarPersonalizacaoLocal({
                 nome: nome,
                 notificar_status: notif,
                 modo_anonimo_padrao: anon,
@@ -2104,7 +2104,7 @@ div>
             exibirNotificacao('Sucesso', 'Configurações salvas no banco de dados JSON.');
         }
 
-        function salvarPersonalizacaoSupabase(payload) {
+        function salvarPersonalizacaoLocal(payload) {
             if (!currentUser) return;
             Object.assign(currentUser, payload);
             localStorage.setItem('fistu_logged_user', JSON.stringify(currentUser));
@@ -2803,6 +2803,29 @@ div>
             exibirNotificacao('Banco JSON Resetado', 'Recarregando aplicação...');
             setTimeout(() => window.location.reload(), 1000);
         }
+
+        // Ponte de navegação nativa do botão Voltar no Android APK
+        window.handleAndroidBack = function() {
+            const quizModal = document.getElementById('modalQuiz');
+            if (quizModal && quizModal.classList.contains('active')) {
+                if (typeof fecharQuiz === 'function') fecharQuiz();
+                return 'handled';
+            }
+            const openModals = document.querySelectorAll('.modal-duo-overlay.active, .bank-modal-overlay.active');
+            if (openModals && openModals.length > 0) {
+                if (typeof fecharModais === 'function') fecharModais();
+                openModals.forEach(m => m.classList.remove('active'));
+                return 'handled';
+            }
+            const screenConta = document.getElementById('screenConta');
+            const mainApp = document.getElementById('mainApp');
+            if (mainApp && mainApp.style.display !== 'none' && screenConta && !screenConta.classList.contains('active')) {
+                if (typeof mudarAba === 'function') mudarAba('conta');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return 'handled';
+            }
+            return 'exit';
+        };
 
 </script>
 </body>
