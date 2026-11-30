@@ -4530,3 +4530,317 @@ body.theme-light .bottom-nav-item.active .bnav-icon-pill {
         justify-content: center !important;
     }
 }
+
+/* ============================================================================
+   BARRA UNIFICADA DA TRILHA EDUCATIVA (IDENTIDADE + NÍVEIS + MÉTRICAS + STATUS)
+   ============================================================================ */
+.edu-unified-header-card.edu-unified-toolbar {
+    padding: 12px 18px !important;
+    border-radius: 18px !important;
+    gap: 10px !important;
+    margin: 0 0 14px 0 !important;
+}
+
+.edu-toolbar-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.edu-toolbar-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 250px;
+}
+
+.edu-unified-toolbar .edu-trail-avatar-badge {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border-radius: 11px !important;
+    font-size: 1rem !important;
+}
+
+.edu-toolbar-title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edu-unified-toolbar .page-header-text h2 {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+}
+
+.edu-unified-toolbar .page-header-text p {
+    font-size: 0.78rem !important;
+    line-height: 1.25 !important;
+    margin: 2px 0 0 0 !important;
+}
+
+.edu-account-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: rgba(47, 107, 79, 0.14);
+    color: var(--mint-glow, #86EFAC);
+    border: 1px solid rgba(191, 216, 194, 0.22);
+    white-space: nowrap;
+}
+
+body.theme-light .edu-account-chip {
+    background: #EAF4EE;
+    color: #12372A;
+    border-color: rgba(18, 55, 42, 0.18);
+}
+
+/* Seletor de níveis como segmented control dentro da barra */
+.edu-unified-toolbar .level-tabs-bar.edu-toolbar-levels {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px !important;
+    padding: 4px !important;
+    margin: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(191, 216, 194, 0.16) !important;
+    box-shadow: none !important;
+    grid-template-columns: none !important;
+}
+
+body.theme-light .edu-unified-toolbar .level-tabs-bar.edu-toolbar-levels {
+    background: #F1F7F3 !important;
+    border-color: rgba(18, 55, 42, 0.12) !important;
+}
+
+.edu-unified-toolbar .edu-toolbar-levels .level-pill {
+    flex: 0 0 auto !important;
+    padding: 6px 11px !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    border-radius: 9px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    white-space: nowrap;
+    gap: 5px !important;
+    min-height: 0 !important;
+}
+
+.edu-unified-toolbar .edu-toolbar-levels .level-pill:hover:not(.locked):not(.active) {
+    background: rgba(47, 107, 79, 0.12) !important;
+}
+
+.edu-unified-toolbar .edu-toolbar-levels .level-pill.active {
+    background: #2F6B4F !important;
+    color: #FFFFFF !important;
+    border-color: #2F6B4F !important;
+    box-shadow: 0 2px 6px rgba(18, 55, 42, 0.22) !important;
+}
+
+body.theme-light .edu-unified-toolbar .edu-toolbar-levels .level-pill:not(.active) {
+    color: #1F3D2E !important;
+}
+
+/* 4 métricas compactas inline */
+.edu-unified-toolbar .duo-stats-bar.edu-toolbar-stats {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: auto !important;
+    max-width: none !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-top: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    grid-template-columns: none !important;
+}
+
+.edu-unified-toolbar .edu-toolbar-stats .stat-badge {
+    padding: 5px 10px !important;
+    gap: 6px !important;
+    border-radius: 10px !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    white-space: nowrap;
+}
+
+.edu-unified-toolbar .edu-toolbar-stats .stat-emoji {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.edu-unified-toolbar .edu-toolbar-stats .stat-copy {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.edu-unified-toolbar .edu-toolbar-stats .stat-num {
+    font-size: 0.88rem !important;
+    line-height: 1 !important;
+}
+
+.edu-unified-toolbar .edu-toolbar-stats .stat-sub {
+    font-size: 0.66rem !important;
+    line-height: 1 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Faixa secundária integrada: Missão Diária + Banner Admin */
+.edu-toolbar-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    width: 100%;
+}
+
+body.theme-light .edu-toolbar-subbar {
+    border-top-color: rgba(18, 55, 42, 0.1);
+}
+
+.edu-unified-toolbar .daily-mission-banner.edu-subbar-mission {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    font-size: 0.8rem !important;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(191, 216, 194, 0.14) !important;
+}
+
+body.theme-light .edu-unified-toolbar .daily-mission-banner.edu-subbar-mission {
+    background: #F4FAF6 !important;
+    border: 1px solid rgba(18, 55, 42, 0.12) !important;
+    box-shadow: none !important;
+}
+
+.edu-mission-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edu-mission-left i {
+    color: var(--evergreen, #2F6B4F);
+    font-size: 0.95rem;
+}
+
+.edu-unified-toolbar .edu-subbar-mission .mission-tag {
+    font-size: 0.66rem !important;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+}
+
+.edu-unified-toolbar .admin-test-banner.edu-subbar-admin {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 5px 12px !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    font-size: 0.78rem !important;
+    gap: 8px !important;
+    flex: 1 1 320px;
+    justify-content: flex-start;
+}
+
+.edu-unified-toolbar .admin-test-banner.edu-subbar-admin i {
+    font-size: 0.95rem !important;
+    flex-shrink: 0;
+}
+
+body.theme-light .edu-unified-toolbar .admin-test-banner.edu-subbar-admin {
+    background: #FEF3C7 !important;
+    border: 1px solid #D97706 !important;
+    color: #78350F !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 1180px) {
+    .edu-toolbar-identity {
+        flex: 1 1 100%;
+    }
+
+    .edu-unified-toolbar .level-tabs-bar.edu-toolbar-levels,
+    .edu-unified-toolbar .duo-stats-bar.edu-toolbar-stats {
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .edu-unified-header-card.edu-unified-toolbar {
+        padding: 12px !important;
+        gap: 10px !important;
+    }
+
+    .edu-unified-toolbar .level-tabs-bar.edu-toolbar-levels {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        width: 100% !important;
+    }
+
+    .edu-unified-toolbar .edu-toolbar-levels .level-pill {
+        padding: 8px 4px !important;
+        font-size: 0.74rem !important;
+        justify-content: center;
+    }
+
+    .edu-unified-toolbar .duo-stats-bar.edu-toolbar-stats {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        width: 100% !important;
+    }
+
+    .edu-unified-toolbar .edu-toolbar-stats .stat-badge {
+        justify-content: center;
+        padding: 6px 4px !important;
+    }
+
+    .edu-unified-toolbar .edu-toolbar-stats .stat-copy {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+    }
+
+    .edu-toolbar-subbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edu-unified-toolbar .daily-mission-banner.edu-subbar-mission,
+    .edu-unified-toolbar .admin-test-banner.edu-subbar-admin {
+        width: 100% !important;
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 460px) {
+    .edu-unified-toolbar .level-tabs-bar.edu-toolbar-levels,
+    .edu-unified-toolbar .duo-stats-bar.edu-toolbar-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
