@@ -19,6 +19,7 @@ O objetivo é reduzir o espaço vertical ocupado antes do conteúdo principal (b
   - Bloco dedicado no final da folha de estilos para sobrescrever regras legadas sem alterar outros módulos.
   - Suporte completo a `body.theme-light` e tema escuro padrão.
   - Breakpoints responsivos em `1180px`, `768px` e `460px`.
+  - `#screenEducacao .edu-fullwidth-canvas`, `.edu-banners-row` e `.duo-section-banner` expandidos para `width: 100%; max-width: 100%`, alinhando o banner da seção ponta a ponta com a barra unificada.
 
 ## 3. Fluxo de Execução
 1. Ao carregar a sessão/tela (`#screenEducacao`), o JS existente preenche `#userTrailName`, `#userTrailAccountPill` e `#userTrailSub`.

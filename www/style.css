@@ -4844,3 +4844,16 @@ body.theme-light .edu-unified-toolbar .admin-test-banner.edu-subbar-admin {
         grid-template-columns: repeat(2, 1fr) !important;
     }
 }
+
+/* Banner da seção/unidade em largura total (ponta a ponta) */
+#screenEducacao .edu-fullwidth-canvas,
+#screenEducacao .edu-banners-row,
+#screenEducacao .duo-section-banner {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#screenEducacao .duo-section-banner {
+    margin: 0 0 8px 0 !important;
+}
