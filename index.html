@@ -330,56 +330,74 @@
         <div class="screen-view" id="screenEducacao">
             <div class="edu-screen-wrapper">
 
-                <!-- HEADER UNIFICADO DA TRILHA DE EDUCAÇÃO COM STATUS INTEGRADO -->
-                <div class="edu-unified-header-card">
-                    <!-- LINHA SUPERIOR: DADOS DO USUÁRIO E DA CONTA -->
-                    <div class="edu-header-user-row">
-                        <div class="page-header-user-row">
+                <!-- BARRA UNIFICADA DA TRILHA DE EDUCAÇÃO (USUÁRIO + NÍVEIS + MÉTRICAS + STATUS) -->
+                <div class="edu-unified-header-card edu-unified-toolbar">
+                    <!-- LINHA PRINCIPAL: IDENTIDADE | NÍVEIS | MÉTRICAS -->
+                    <div class="edu-toolbar-main">
+                        <div class="edu-toolbar-identity">
                             <div class="edu-trail-avatar-badge">
                                 <i class="fa-solid fa-graduation-cap"></i>
                             </div>
                             <div class="page-header-text">
-                                <h2><span id="userTrailName">Cliente Fistu</span> • Trilha Educativa</h2>
+                                <div class="edu-toolbar-title-line">
+                                    <h2><span id="userTrailName">Cliente Fistu</span> • Trilha Educativa</h2>
+                                    <span class="edu-account-chip" title="Conta Fistu"><strong id="userTrailAccountPill">Conta #1</strong></span>
+                                </div>
                                 <p id="userTrailSub">Nível: 🌱 Iniciante • 0/15 etapas concluídas (0 XP)</p>
                             </div>
                         </div>
-                        <div class="page-header-badges">
-                            <div class="badge-fistu-metric">
-                                <span class="metric-mini-label">CONTA FISTU</span>
-                                <strong class="metric-mini-val" id="userTrailAccountPill">Conta #1</strong>
+
+                        <!-- SELETOR DOS 4 NÍVEIS INTEGRADO -->
+                        <div class="level-tabs-bar edu-toolbar-levels" id="levelTabsContainer">
+                            <!-- Renderizado via JS -->
+                        </div>
+
+                        <!-- AS 4 MÉTRICAS COMPACTAS (XP, OFENSIVA, FISTUCOINS, VIDAS) -->
+                        <div class="duo-stats-bar edu-toolbar-stats">
+                            <div class="stat-badge stat-flag" title="XP Total">
+                                <span class="stat-emoji">🏆</span>
+                                <div class="stat-copy">
+                                    <span class="stat-num" id="eduXp">0</span>
+                                    <small class="stat-sub">XP</small>
+                                </div>
+                            </div>
+                            <div class="stat-badge stat-streak" title="Ofensiva de dias seguidos">
+                                <span class="stat-emoji">🔥</span>
+                                <div class="stat-copy">
+                                    <span class="stat-num" id="eduStreak">1</span>
+                                    <small class="stat-sub">Dias</small>
+                                </div>
+                            </div>
+                            <div class="stat-badge stat-gems" title="FistuCoins acumuladas">
+                                <span class="stat-emoji">💎</span>
+                                <div class="stat-copy">
+                                    <span class="stat-num" id="eduCoins">0</span>
+                                    <small class="stat-sub">Coins</small>
+                                </div>
+                            </div>
+                            <div class="stat-badge stat-hearts" title="Vidas disponíveis">
+                                <span class="stat-emoji">❤️</span>
+                                <div class="stat-copy">
+                                    <span class="stat-num" id="eduHearts">5</span>
+                                    <small class="stat-sub">Vidas</small>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- LINHA INFERIOR INTEGRADA: AS 4 MÉTRICAS (XP, OFENSIVA, FISTUCOINS, VIDAS) -->
-                    <div class="duo-stats-bar" style="margin: 0; border: none; background: transparent; padding: 0;">
-                        <div class="stat-badge stat-flag" title="Nível / Pontos">
-                            <span style="font-size: 1.3rem;">🏆</span>
-                            <div>
-                                <span class="stat-num" id="eduXp">0</span>
-                                <small class="stat-sub">XP Total</small>
+                    <!-- FAIXA INFERIOR INTEGRADA: MISSÃO DIÁRIA + MODO ADMIN -->
+                    <div class="edu-toolbar-subbar">
+                        <div class="daily-mission-banner edu-subbar-mission" id="dailyMissionBanner">
+                            <div class="edu-mission-left">
+                                <i class="fa-solid fa-calendar-check" id="dailyMissionIcon"></i>
+                                <span id="dailyMissionText">Missão diária: <strong>0/1</strong> concluída hoje.</span>
                             </div>
+                            <span class="mission-tag" id="dailyMissionTag">Disponível</span>
                         </div>
-                        <div class="stat-badge stat-streak" title="Ofensiva de dias consecutivos">
-                            <span style="font-size: 1.3rem;">🔥</span>
-                            <div>
-                                <span class="stat-num" id="eduStreak">1</span>
-                                <small class="stat-sub">Dias Seguidos</small>
-                            </div>
-                        </div>
-                        <div class="stat-badge stat-gems" title="FistuCoins acumuladas">
-                            <span style="font-size: 1.3rem;">💎</span>
-                            <div>
-                                <span class="stat-num" id="eduCoins">0</span>
-                                <small class="stat-sub">FistuCoins</small>
-                            </div>
-                        </div>
-                        <div class="stat-badge stat-hearts" title="Vidas disponíveis">
-                            <span style="font-size: 1.3rem;">❤️</span>
-                            <div>
-                                <span class="stat-num" id="eduHearts">5</span>
-                                <small class="stat-sub">Vidas</small>
-                            </div>
+
+                        <div class="admin-test-banner edu-subbar-admin" id="adminTestBanner" style="display: none;">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span><strong>Modo Administrador:</strong> Todas as 4 trilhas e 15 estágios estão 100% liberados para teste livre!</span>
                         </div>
                     </div>
                 </div>
@@ -387,31 +405,8 @@
                 <!-- CONTEÚDO DA TRILHA NA TELA INTEIRA (FULL CANVAS) -->
                 <div class="edu-fullwidth-canvas">
 
-                    <!-- SELETOR DOS 4 NÍVEIS DO CURSO EM TELA CHEIA -->
-                    <div class="level-tabs-bar" id="levelTabsContainer">
-                        <!-- Renderizado via JS -->
-                    </div>
-
-                    <!-- BANNERS DE MISSÃO E SEÇÃO EM TELA CHEIA -->
+                    <!-- BANNER DA SEÇÃO E UNIDADE -->
                     <div class="edu-banners-row">
-                        <!-- BANNER DO MODO ADMIN -->
-                        <div class="admin-test-banner" id="adminTestBanner" style="display: none;">
-                            <i class="fa-solid fa-shield-halved" style="font-size: 1.25rem; color: #D97706;"></i>
-                            <div>
-                                <strong>Modo Administrador:</strong> Todas as 4 trilhas e 15 estágios estão 100% liberados para teste livre!
-                            </div>
-                        </div>
-
-                        <!-- BANNER DE MISSÃO DIÁRIA -->
-                        <div class="daily-mission-banner" id="dailyMissionBanner">
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <i class="fa-solid fa-calendar-check" id="dailyMissionIcon" style="color: var(--evergreen); font-size: 1.15rem;"></i>
-                                <span id="dailyMissionText">Missão diária: <strong>0/1</strong> concluída hoje.</span>
-                            </div>
-                            <span class="mission-tag" id="dailyMissionTag">Disponível</span>
-                        </div>
-
-                        <!-- BANNER DA SEÇÃO E UNIDADE -->
                         <div class="duo-section-banner" id="duoSectionBanner">
                             <div class="banner-info">
                                 <h5 id="bannerSectionTitle">SEÇÃO 1, UNIDADE 1</h5>
