@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fistu - Acesso Administrativo</title>
-    <!-- Favicon & Ícone Oficial do Site -->
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
@@ -13,15 +12,14 @@
     <meta name="theme-color" content="#12372A">
     <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='admin_login.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <div class="notification-container" id="adminNotification">
-      <div class="succsess-alert">
+    <div class="notification-container" id="adminNotification" role="status" aria-live="polite">
+      <div class="toast-alert">
         <div class="alert-content">
           <div class="alert-icon" id="adminAlertIcon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6">
               <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></path>
             </svg>
           </div>
@@ -30,18 +28,20 @@
             <p class="alert-desc" id="adminNotifDesc">Redirecionando para o Dashboard...</p>
           </div>
         </div>
-        <button class="alert-close" onclick="closeAdminNotification()">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+        <button type="button" class="alert-close" onclick="closeAdminNotification()" aria-label="Fechar notificação">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
     </div>
 
-    <div class="retangulo" id="mainContainer">
-        
-        <div class="side side-left">
-            <div style="text-align: center; margin-bottom: 16px;"><img src="{{ url_for('static', filename='logo_fistu_white.png') }}" alt="Fistu" style="height: 46px; object-fit: contain;"></div>
+    <main class="retangulo" id="mainContainer">
+
+        <section class="side side-left">
+            <div class="auth-brand-top">
+                <img src="{{ url_for('static', filename='logo_fistu.png') }}" alt="Fistu">
+            </div>
             <div class="admin-badge-header">
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -49,57 +49,56 @@
                 Área Restrita
             </div>
             <h1>Acesso Admin</h1>
-            <p class="admin-sub">Autenticação de administradores do ecossistema Fistu</p>
-            
+            <p class="admin-sub">Autenticação exclusiva para administradores do ecossistema Fistu.</p>
+
             <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
                 <label class="label">
                     E-mail ou Usuário Admin
-                    <input type="text" name="login" id="adminLoginInput" autocomplete="off" required class="input" placeholder="admin@fistu.com" value="admin@fistu.com">
+                    <input type="text" name="login" id="adminLoginInput" autocomplete="username" required class="input" placeholder="admin@fistu.com">
                 </label>
 
                 <label class="label">
                     Senha de Administrador
-                    <input type="password" name="senha" id="adminPasswordInput" required class="input" placeholder="Senha master" value="admin123">
+                    <input type="password" name="senha" id="adminPasswordInput" autocomplete="current-password" required class="input" placeholder="Digite sua senha master">
                 </label>
 
                 <button type="submit" class="btn-primary" id="btnAdminSubmit">ENTRAR NO PAINEL</button>
             </form>
 
-            <div class="demo-cred-box">
-                🔑 <strong>Admin Padrão:</strong> admin@fistu.com / admin123
-            </div>
-
             <div class="security-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                Canal criptografado TLS 256-bit com auditoria
+                Sessão protegida com cookies HttpOnly e auditoria de acesso
             </div>
-        </div>
+        </section>
 
-        <div class="side side-right">
+        <aside class="side side-right">
+            <div class="side-right-logo">
+                <img src="{{ url_for('static', filename='logo_icon_white.png') }}" alt="Ícone Fistu">
+            </div>
             <h1>Painel de Controle</h1>
-            <p class="sub-text">Gestão unificada de saldos, usuários cadastrados, fluxos financeiros e métricas em tempo real.</p>
-            <a href="{{ url_for('login') }}" class="btn-outline" style="text-decoration: none; display: inline-block;">ÁREA DO CLIENTE</a>
-        </div>
+            <p class="sub-text">Gestão unificada de saldos, usuários cadastrados, trilhas educativas e métricas.</p>
+            <a href="{{ url_for('login') }}" class="btn-outline">ÁREA DO CLIENTE</a>
+        </aside>
 
-    </div>
+    </main>
 
     <script>
         function showAdminNotification(title, message, isError = false) {
             const notif = document.getElementById('adminNotification');
-            const alertBox = notif.querySelector('.succsess-alert');
+            const alertBox = notif.querySelector('.toast-alert');
             const iconBox = document.getElementById('adminAlertIcon');
             document.getElementById('adminNotifTitle').innerText = title;
             document.getElementById('adminNotifDesc').innerText = message;
-            
+
             if (isError) {
                 alertBox.style.backgroundColor = '#742A2A';
                 alertBox.style.borderColor = '#E53E3E';
                 if (iconBox) {
                     iconBox.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#FCA5A5" class="w-6 h-6" style="width: 24px; height: 24px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="#FCA5A5" class="w-6">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
                     </svg>`;
                 }
@@ -108,12 +107,12 @@
                 alertBox.style.borderColor = '#2F6B4F';
                 if (iconBox) {
                     iconBox.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#86EFAC" class="w-6 h-6" style="width: 24px; height: 24px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="#86EFAC" class="w-6">
                       <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"></path>
                     </svg>`;
                 }
             }
-            
+
             notif.classList.add('show');
             setTimeout(() => closeAdminNotification(), 4000);
         }

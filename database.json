@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "next_user_id": 2,
-    "updated_at": "2026-11-26T11:15:42"
+    "updated_at": "2026-11-26T11:34:03"
   },
   "usuarios": [
     {
@@ -13,7 +13,7 @@
       "tipo": "admin",
       "modo_anonimo_padrao": false,
       "notificar_status": true,
-      "tema": "escuro",
+      "tema": "claro",
       "saldo": 0.0,
       "investimentos": 0.0,
       "trilha_progresso": null,
@@ -23,8 +23,7 @@
       "trilha_hearts": 5,
       "trilha_nivel_atual": 0,
       "trilha_ultima_missao": null,
-      "foto_perfil": "",
-      "tom_verde": "#0b3d2c"
+      "foto_perfil": ""
     }
   ]
 }

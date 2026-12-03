@@ -12,10 +12,13 @@
     <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
     <meta name="theme-color" content="#12372A">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
-<body class="{{ 'theme-light' if (usuario.tema == 'claro') else 'theme-dark' }}">
+<body class="{{ 'theme-dark' if (usuario.tema == 'escuro') else 'theme-light' }}">
 
     <!-- NOTIFICAÇÃO TOAST FLUTUANTE -->
     <div class="notification-container" id="fistuNotification" style="position: fixed; top: 20px; right: 20px; z-index: 3000; transform: translateY(-100px); opacity: 0; transition: all 0.4s ease;">
@@ -43,19 +46,19 @@
         <!-- TABS DE NAVEGAÇÃO ENTRE AS TELAS -->
         <div class="nav-tabs-pill">
             <button class="nav-tab-btn active" id="btnTabConta" onclick="mudarAba('conta')">
-                <i class="fa-solid fa-wallet"></i>
+                <i class="fa-solid fa-house"></i>
                 <span>Conta</span>
             </button>
             <button class="nav-tab-btn" id="btnTabInvestir" onclick="mudarAba('investir')">
-                <i class="fa-solid fa-chart-line"></i>
+                <i class="fa-solid fa-seedling"></i>
                 <span>Investimentos</span>
             </button>
             <button class="nav-tab-btn" id="btnTabEdu" onclick="mudarAba('educacao')">
-                <i class="fa-solid fa-graduation-cap"></i>
+                <i class="fa-solid fa-book-open"></i>
                 <span>Trilha de Educação</span>
             </button>
             <button class="nav-tab-btn" id="btnTabPersonalizacao" onclick="mudarAba('personalizacao')">
-                <i class="fa-solid fa-palette"></i>
+                <i class="fa-solid fa-sliders"></i>
                 <span>Personalização</span>
             </button>
         </div>
@@ -70,9 +73,11 @@
                 <span class="header-user-fname" id="navUserFirstName">{{ (usuario.nome or 'Conta').split(' ')[0] }}</span>
             </div>
 
+            {% if usuario.tipo == 'admin' or session.get('usuario_tipo') == 'admin' %}
             <a href="{{ url_for('admin_dashboard') }}" class="btn-admin-pill" id="btnAdminHeader" title="Painel Administrativo">
                 <i class="fa-solid fa-shield-halved"></i> Painel Admin
             </a>
+            {% endif %}
 
             <a href="{{ url_for('logout') }}" class="btn-logout" title="Encerrar sessão">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i> Sair
@@ -95,7 +100,7 @@
                         <div class="avatar-camera-pill" title="Personalizar"><i class="fa-solid fa-camera"></i></div>
                     </div>
                     <div class="greeting-text">
-                        <h1>Olá, <span id="displayUserGreeting">{{ usuario.nome or 'Cliente' }}</span>! 👋</h1>
+                        <h1>Olá, <span id="displayUserGreeting">{{ usuario.nome or 'Cliente' }}</span>!</h1>
                         <p>{{ usuario.email }} • Conta Corrente Digital</p>
                     </div>
                 </div>
@@ -115,7 +120,7 @@
                     <div class="unified-metric-col">
                         <div class="bank-card-top">
                             <span class="card-label card-label-green">
-                                <i class="fa-solid fa-wallet"></i> SALDO EM CONTA
+                                <span class="lbl-ico"><i class="fa-solid fa-wallet"></i></span> SALDO EM CONTA
                             </span>
                             <button class="btn-eye" onclick="alternarVisibilidadeSaldo()" title="Ocultar/Exibir Saldo">
                                 <i class="fa-solid fa-eye" id="eyeIcon"></i>
@@ -134,7 +139,7 @@
                     <div class="unified-metric-col">
                         <div class="bank-card-top">
                             <span class="card-label card-label-invest">
-                                <i class="fa-solid fa-chart-line"></i> TOTAL INVESTIDO
+                                <span class="lbl-ico"><i class="fa-solid fa-seedling"></i></span> TOTAL INVESTIDO
                             </span>
                             <span class="badge-rate">
                                 <i class="fa-solid fa-arrow-trend-up"></i> +13,4% a.a. CDI
@@ -150,16 +155,16 @@
                 <!-- LINHA DE AÇÕES RÁPIDAS UNIFICADA -->
                 <div class="unified-actions-row">
                     <button class="btn-unified-act btn-act-dark" onclick="abrirModalPix()">
-                        <i class="fa-brands fa-pix"></i> Área Pix
+                        <span class="act-ico"><i class="fa-brands fa-pix"></i></span> Área Pix
                     </button>
                     <button class="btn-unified-act btn-act-outline" onclick="abrirModalDeposito()">
-                        <i class="fa-solid fa-plus"></i> Depositar
+                        <span class="act-ico"><i class="fa-solid fa-arrow-down"></i></span> Depositar
                     </button>
                     <button class="btn-unified-act btn-act-emerald" onclick="abrirModalInvestir()">
-                        <i class="fa-solid fa-chart-pie"></i> Novo Aporte
+                        <span class="act-ico"><i class="fa-solid fa-arrow-trend-up"></i></span> Novo Aporte
                     </button>
                     <button class="btn-unified-act btn-act-outline" onclick="abrirModalResgate()">
-                        <i class="fa-solid fa-arrow-down-left-and-up-right-to-center"></i> Resgatar
+                        <span class="act-ico"><i class="fa-solid fa-arrow-up"></i></span> Resgatar
                     </button>
                 </div>
             </section>
@@ -167,14 +172,14 @@
             <!-- BANNER DE ENTRADA PARA A EDUCAÇÃO / DUOLINGO -->
             <section class="edu-callout-banner">
                 <div class="edu-callout-left">
-                    <span class="edu-callout-icon">🦉</span>
+                    <span class="edu-callout-icon"><i class="fa-solid fa-graduation-cap"></i></span>
                     <div>
                         <h4>Aprenda e Ganhe Dinheiro Real na Conta</h4>
                         <p>Complete as fases da trilha no estilo Duolingo, responda aos quizzes e resgate FistuCoins em saldo!</p>
                     </div>
                 </div>
                 <button class="btn-open-edu" onclick="mudarAba('educacao')">
-                    <i class="fa-solid fa-play"></i> Continuar Trilha (Ofensiva 🔥 <span id="bannerStreak">1</span>)
+                    <span class="act-ico"><i class="fa-solid fa-play"></i></span> Continuar Trilha (Ofensiva 🔥 <span id="bannerStreak">1</span>)
                 </button>
             </section>
 
@@ -332,7 +337,7 @@
                     <h2><i class="fa-solid fa-sliders"></i> Personalização da Conta</h2>
                     <p>Altere sua foto de perfil, personalize seu nome de exibição e alterne entre o tema claro e escuro.</p>
                 </div>
-                <div class="badge-supabase" id="badgeStatusPersonalizacao">
+                <div class="badge-db-status" id="badgeStatusPersonalizacao">
                     <i class="fa-solid fa-database"></i> Banco de Dados JSON
                 </div>
             </div>
@@ -444,7 +449,7 @@
                         </div>
                         <div class="pref-input-group">
                             <label><i class="fa-solid fa-envelope"></i> E-mail Cadastrado:</label>
-                            <input type="email" class="pref-input" value="{{ usuario.email }}" disabled style="opacity: 0.65; cursor: not-allowed; background: #f8fafc;">
+                            <input type="email" class="pref-input pref-input-readonly" value="{{ usuario.email }}" disabled>
                         </div>
                     </div>
 
@@ -746,7 +751,7 @@
             'fa-headphones', 'fa-microphone', 'fa-star', 'fa-book-open', 'fa-crown'
         ];
 
-        // CONTROLE DE ACESSO DO USUÁRIO E DADOS VINDOS DO SUPABASE
+        // CONTROLE DE ACESSO DO USUÁRIO E DADOS DO BANCO JSON LOCAL
         const currentUserId = {{ (usuario.id or 0) | tojson }};
         const currentUserName = {{ (usuario.nome or 'Cliente') | tojson }};
         const isAdmin = {{ 'true' if (usuario.tipo == 'admin' or session.get('usuario_tipo') == 'admin') else 'false' }};
@@ -814,7 +819,7 @@
             atualizarStatsBar();
             atualizarUserTrailSub();
 
-            // Salva de forma assíncrona na conta do usuário no Supabase
+            // Salva de forma assíncrona na conta do usuário no banco JSON local
             fetch('/api/usuario/trilha/salvar', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -989,7 +994,6 @@
                 document.getElementById('screenPersonalizacao').classList.add('active');
                 document.getElementById('btnTabPersonalizacao').classList.add('active');
             }
-        }
         }
 
         // --- RENDERIZAÇÃO DA TRILHA DUOLINGO (COM CORES POR NÍVEL E SEM MASCOTE) ---
@@ -1498,6 +1502,7 @@
             }
         }
 
+        function mostrarNotificacao(t, m, e = false) { return exibirNotificacao(t, m, e); }
         function exibirNotificacao(titulo, mensagem, isErro = false) {
             const notif = document.getElementById('fistuNotification');
             const alertBox = notif.querySelector('.succsess-alert');
